@@ -98,7 +98,7 @@ at each checkpoint, so a hang or crash keeps everything logged up to then.
 ## Building
 
 Prebuilt ISOs and XBEs are on the repository's
-[Releases](../../../releases/latest) page: `apu_loop_<variant>.iso` for each
+[Releases](https://github.com/drainvers/nxdk_apu_tests/releases/latest) page: `apu_loop_<variant>.iso` for each
 variant, and `apu_loop_offset_xbe.zip` with a `xemu361-<variant>/default.xbe`
 folder for each. You only need the steps below to build them yourself.
 

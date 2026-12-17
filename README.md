@@ -14,7 +14,7 @@ behavior can be compared, in the spirit of
 
 ## Downloads
 
-Prebuilt ISOs and XBEs are on the [Releases](../../releases/latest) page, so
+Prebuilt ISOs and XBEs are on the [Releases](https://github.com/drainvers/nxdk_apu_tests/releases/latest) page, so
 you don't need the nxdk toolchain to run the tests. GitHub Actions builds
 them from the tagged sources with the `ghcr.io/xboxdev/nxdk` image, and each
 release lists the image digest it used.
