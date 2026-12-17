@@ -1,0 +1,71 @@
+name: Build
+
+# Builds the test XBEs on every push and pull request. Pushing a tag that
+# starts with "v" (for example v1) also publishes a GitHub release with the
+# ISOs and XBEs, so testers don't need the nxdk toolchain.
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  Build:
+    name: Build XBEs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone tree
+        uses: actions/checkout@v7
+
+      - name: Build and package
+        run: ./package.sh
+
+      - name: Record nxdk image
+        run: |
+          docker image inspect ghcr.io/xboxdev/nxdk:latest \
+            --format '{{index .RepoDigests 0}}' | tee dist/NXDK_IMAGE
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: nxdk_apu_tests
+          path: dist/
+
+  Release:
+    needs: [ Build ]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: nxdk_apu_tests
+          path: dist
+
+      - name: Write release notes
+        run: |
+          cat > notes.md <<NOTES
+          Prebuilt test XBEs, so you don't need the nxdk toolchain.
+
+          - \`apu_loop_<variant>.iso\`: load in xemu, or burn or mount on a console.
+          - \`apu_loop_offset_xbe.zip\`: \`xemu361-<variant>/default.xbe\` folders to copy to a console's hard drive.
+
+          See [apu_loop_offset/README.md](https://github.com/${{ github.repository }}/blob/${{ github.ref_name }}/apu_loop_offset/README.md) for what to run and what to report. Each run writes its log to \`E:\\xemu361\\<variant>.txt\`.
+
+          Built with \`$(cat dist/NXDK_IMAGE)\`.
+          NOTES
+
+      - name: Create release
+        uses: softprops/action-gh-release@v3.0.5
+        with:
+          name: "nxdk_apu_tests ${{ github.ref_name }}"
+          body_path: notes.md
+          files: |
+            dist/*.iso
+            dist/*.zip
+            dist/SHA256SUMS

@@ -97,6 +97,11 @@ at each checkpoint, so a hang or crash keeps everything logged up to then.
 
 ## Building
 
+Prebuilt ISOs and XBEs are on the repository's
+[Releases](../../../releases/latest) page: `apu_loop_<variant>.iso` for each
+variant, and `apu_loop_offset_xbe.zip` with a `xemu361-<variant>/default.xbe`
+folder for each. You only need the steps below to build them yourself.
+
 You need Docker or podman. From this directory:
 
 ```sh
@@ -143,7 +148,8 @@ boot, then send `query-status`. A deadlocked emulator does not answer.
 ## Running on real hardware
 
 Copy `<variant>/bin/default.xbe` to the console (for example into
-`E:\Apps\xemu361-<variant>\`) and launch it from a dashboard. You can also
+`E:\Apps\xemu361-<variant>\`; the release zip already has these folders)
+and launch it from a dashboard. You can also
 burn or mount the ISO. When the result is on screen, copy
 `E:\xemu361\<variant>.txt` off the console (most modded dashboards have an
 FTP server) and include it in your report. A photo of the screen helps too.

@@ -12,10 +12,22 @@ behavior can be compared, in the spirit of
 | --- | --- |
 | [`apu_loop_offset`](apu_loop_offset/README.md) | A looping buffer voice whose loop offset (LBO) lies past its end offset (EBO). This setup hangs xemu ([xemu #361](https://github.com/xemu-project/xemu/issues/361)); what real hardware does with it is unknown. |
 
+## Downloads
+
+Prebuilt ISOs and XBEs are on the [Releases](../../releases/latest) page, so
+you don't need the nxdk toolchain to run the tests. GitHub Actions builds
+them from the tagged sources with the `ghcr.io/xboxdev/nxdk` image, and each
+release lists the image digest it used.
+
 ## Building
 
-Each test builds on its own with nxdk in Docker or podman. Run `./build.sh`
-in the test's folder. See the test's README for details.
+You need Docker or podman. `./package.sh` builds every test and puts the
+release files in `dist/`. To build one test, run `./build.sh` in its folder;
+see the test's README for details.
+
+To publish a release, push a tag that starts with `v` (for example `v1`).
+The Build workflow then builds the tests and attaches the files to a new
+release.
 
 ## Hardware results wanted
 
