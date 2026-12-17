@@ -22,3 +22,10 @@ in the test's folder. See the test's README for details.
 The tests exist to find out what real hardware does. If you can run one on a
 console, the test's README explains what to collect: each test writes a log
 to the console's hard drive (`E:\xemu361\` for `apu_loop_offset`).
+
+## License
+
+MIT, see [LICENSE](LICENSE). `apu_loop_offset/common/font8x8.h` is a copy of
+nxdk's public-domain 8x8 font (from
+[dhepper/font8x8](https://github.com/dhepper/font8x8)) and keeps its own
+notice.
